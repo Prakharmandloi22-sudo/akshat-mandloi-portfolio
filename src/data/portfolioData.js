@@ -319,7 +319,7 @@ export const portfolioData = {
       metric: "99.2% GLUCOSE ACCURACY",
       shortDesc: "A connected care system that turns patient data into action.",
       tags: ["HEALTHCARE", "AI", "DASHBOARD", "MOBILE FIRST"],
-      liveUrl: "https://aidiabetespod.example.com",
+      liveUrl: "https://group-stuck-04032354.figma.site/",
       fullCaseStudy: {
         subtitle: "Care That Turns Data Into Direction",
         overview: "A tablet-first patient and clinician care platform connecting continuous glucose monitoring.",
