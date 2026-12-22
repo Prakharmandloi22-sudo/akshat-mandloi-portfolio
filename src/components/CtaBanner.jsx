@@ -59,7 +59,7 @@ export default function CtaBanner() {
         >
           {/* Top Tag Bar */}
           <div className="shift-top-bar font-mono">
-            <span className="shift-tag">(05) — LET'S SHIFT SOMETHING</span>
+            <span className="shift-tag">(04) — LET'S SHIFT SOMETHING</span>
             <span className="shift-avail font-mono">AVAILABLE WORLDWIDE · 2026</span>
           </div>
 

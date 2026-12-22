@@ -1,7 +1,6 @@
 import React from 'react';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
-import AboutMe from './components/AboutMe';
 import ProfessionalExperience from './components/ProfessionalExperience';
 import CoreSkills from './components/CoreSkills';
 import CaseStudiesSection from './components/CaseStudiesSection';
@@ -22,7 +21,6 @@ export default function App() {
       <Navbar onOpenContact={handleOpenContact} />
       <main>
         <Hero onOpenContact={handleOpenContact} />
-        <AboutMe />
         <CaseStudiesSection />
         <ProfessionalExperience />
         <CoreSkills />

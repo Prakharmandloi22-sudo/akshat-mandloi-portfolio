@@ -55,7 +55,7 @@ export default function ServicesAndToolkit() {
     'FIGMA',
     'FRAMER',
     'FIGJAM',
-    'SPLINE',
+    'SKETCH',
     'AI DESIGN TOOLS',
     'FIGMA MAKE',
     'WORDPRESS',

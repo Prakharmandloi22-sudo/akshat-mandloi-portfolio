@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
 import { portfolioData } from '../data/portfolioData';
@@ -6,6 +6,96 @@ import '../styles/global.css';
 
 export default function Hero({ onOpenContact }) {
   const [activeTab, setActiveTab] = useState('ui');
+  const [isOverLetter, setIsOverLetter] = useState(false);
+  const canvasRef = useRef(null);
+  const ballRef = useRef(null);
+  const textRef = useRef(null);
+  const badgeRef = useRef(null);
+
+  useEffect(() => {
+    const canvasEl = canvasRef.current;
+    const ballEl = ballRef.current;
+    if (!canvasEl || !ballEl) return;
+
+    const getBounds = () => ({
+      maxX: Math.max(0, canvasEl.clientWidth - ballEl.offsetWidth),
+      maxY: Math.max(0, canvasEl.clientHeight - ballEl.offsetHeight)
+    });
+
+    const initialBounds = getBounds();
+    // Start in top-right corner, then wander randomly across the box
+    let x = Math.max(0, initialBounds.maxX - 24);
+    let y = Math.min(initialBounds.maxY, 36);
+    let angle = Math.PI * 0.78;
+    const speed = 78; // px per second
+    let lastTime = performance.now();
+    let overTextState = false;
+    let frameId = 0;
+
+    const rectsIntersect = (a, b, pad = 2) =>
+      a.left < b.right + pad &&
+      a.right > b.left - pad &&
+      a.top < b.bottom + pad &&
+      a.bottom > b.top - pad;
+
+    const tick = (now) => {
+      const dt = Math.min((now - lastTime) / 1000, 0.05);
+      lastTime = now;
+
+      const { maxX, maxY } = getBounds();
+
+      // Gentle random steering for organic unpredictable movement
+      angle += (Math.random() - 0.5) * 1.9 * dt;
+
+      x += Math.cos(angle) * speed * dt;
+      y += Math.sin(angle) * speed * dt;
+
+      // Bounce off inner box edges with slight random deflection
+      if (x <= 0) {
+        x = 0;
+        angle = Math.PI - angle + (Math.random() - 0.5) * 0.45;
+      } else if (x >= maxX) {
+        x = maxX;
+        angle = Math.PI - angle + (Math.random() - 0.5) * 0.45;
+      }
+
+      if (y <= 0) {
+        y = 0;
+        angle = -angle + (Math.random() - 0.5) * 0.45;
+      } else if (y >= maxY) {
+        y = maxY;
+        angle = -angle + (Math.random() - 0.5) * 0.45;
+      }
+
+      ballEl.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)`;
+
+      // Become transparent whenever overlapping any visible letter element inside the box
+      const ballRect = ballEl.getBoundingClientRect();
+      const textHit = textRef.current
+        ? Array.from(textRef.current.querySelectorAll('span')).some((el) => {
+            const rect = el.getBoundingClientRect();
+            const pad = -Math.min(12, Math.round(rect.height * 0.15));
+            return rectsIntersect(ballRect, rect, pad);
+          })
+        : false;
+      const badgeHit = badgeRef.current
+        ? rectsIntersect(ballRect, badgeRef.current.getBoundingClientRect(), -2)
+        : false;
+      const hitsLetter = textHit || badgeHit;
+
+      if (hitsLetter !== overTextState) {
+        overTextState = hitsLetter;
+        setIsOverLetter(hitsLetter);
+      }
+
+      frameId = requestAnimationFrame(tick);
+    };
+
+    ballEl.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)`;
+    frameId = requestAnimationFrame(tick);
+
+    return () => cancelAnimationFrame(frameId);
+  }, []);
 
   const scrollToSection = (id) => {
     const el = document.querySelector(id);
@@ -91,9 +181,10 @@ export default function Hero({ onOpenContact }) {
             </div>
 
             {/* Canvas Area */}
-            <div className="card-canvas">
+            <div className="card-canvas" ref={canvasRef}>
               {/* Floating Top Left Badge */}
               <motion.div 
+                ref={badgeRef}
                 className="hero-badge-box font-mono"
                 whileHover={{ y: -3 }}
                 onClick={() => setActiveTab(activeTab === 'ui' ? 'code' : 'ui')}
@@ -103,18 +194,17 @@ export default function Hero({ onOpenContact }) {
                 <span className="badge-sub font-mono">DESIGNER</span>
               </motion.div>
 
-              {/* Floating Glowing Orange Circle Widget */}
-              <motion.div 
-                className="hero-orange-circle"
-                animate={{ scale: [1, 1.04, 1] }}
-                transition={{ repeat: Infinity, duration: 4, ease: "easeInOut" }}
+              {/* Floating Glowing Orange Circle Widget (moves randomly inside box, transparent over letters) */}
+              <div
+                ref={ballRef}
+                className={`hero-orange-circle ${isOverLetter ? 'over-letter' : ''}`}
                 onClick={() => setActiveTab(activeTab === 'ui' ? 'code' : 'ui')}
               >
                 <span className="center-dot"></span>
-              </motion.div>
+              </div>
 
               {/* Center UI / UX Typography Display */}
-              <div className="hero-center-typography font-heading">
+              <div ref={textRef} className="hero-center-typography font-heading">
                 {activeTab === 'ui' ? (
                   <div className="ui-ux-combo font-heading">
                     <span className="text-ui">UI</span>
@@ -150,13 +240,13 @@ export default function Hero({ onOpenContact }) {
             </div>
             <div className="ref-thumb-text">
               <span className="label-top">SELECTED WORK</span>
-              <span className="label-range">01 — 05 ↗</span>
+              <span className="label-range">01 — 04 ↗</span>
             </div>
           </div>
 
           <div className="ref-bottom-right">
             <span className="right-mono font-mono">INDEPENDENT UI/UX DESIGNER</span>
-            <span className="right-serif font-serif">for brands ready to shift</span>
+            <span className="right-serif font-body">for brands ready to shift</span>
           </div>
         </div>
       </div>
@@ -290,8 +380,9 @@ export default function Hero({ onOpenContact }) {
         }
 
         .right-serif {
-          font-size: 1.15rem;
-          font-style: italic;
+          font-size: 1.05rem;
+          font-weight: 500;
+          font-style: normal;
           color: var(--text-dark-primary);
         }
 
@@ -350,6 +441,7 @@ export default function Hero({ onOpenContact }) {
           flex-direction: column;
           justify-content: space-between;
           border: 1px solid rgba(255, 255, 255, 0.08);
+          overflow: hidden;
         }
 
         .card-top-bar {
@@ -372,6 +464,8 @@ export default function Hero({ onOpenContact }) {
           display: flex;
           align-items: center;
           justify-content: center;
+          overflow: hidden;
+          isolation: isolate;
         }
 
         /* Floating Badge Top Left */
@@ -408,11 +502,11 @@ export default function Hero({ onOpenContact }) {
           margin-top: 2px;
         }
 
-        /* Floating Orange Circle Widget Top Right */
+        /* Floating Orange Circle Widget (random motion inside box, transparent over letters) */
         .hero-orange-circle {
           position: absolute;
-          top: 2.5rem;
-          right: 1.5rem;
+          top: 0;
+          left: 0;
           width: 90px;
           height: 90px;
           border-radius: 50%;
@@ -422,7 +516,16 @@ export default function Hero({ onOpenContact }) {
           justify-content: center;
           box-shadow: 0 0 35px var(--accent-orange-glow);
           cursor: pointer;
-          z-index: 10;
+          z-index: 8;
+          mix-blend-mode: screen;
+          opacity: 0.96;
+          will-change: transform, opacity;
+          transition: opacity 0.28s ease, box-shadow 0.28s ease;
+        }
+
+        .hero-orange-circle.over-letter {
+          opacity: 0.34;
+          box-shadow: 0 0 24px rgba(239, 68, 35, 0.25);
         }
 
         .center-dot {
@@ -476,12 +579,17 @@ export default function Hero({ onOpenContact }) {
         .code-mode-combo {
           display: flex;
           flex-direction: column;
-          gap: 0.5rem;
+          align-items: center;
+          gap: 0.55rem;
+          padding: 4.5rem 1rem 0.5rem;
+          max-width: 100%;
         }
 
         .code-tag {
-          font-size: 2.2rem;
+          font-size: clamp(1.15rem, 2.4vw, 1.85rem);
           font-weight: 800;
+          line-height: 1.15;
+          white-space: nowrap;
         }
 
         .code-sub {
@@ -576,6 +684,18 @@ export default function Hero({ onOpenContact }) {
             font-size: clamp(3.4rem, 14vw, 5rem);
           }
 
+          .code-mode-combo {
+            padding: 3.75rem 0.5rem 0.25rem;
+          }
+
+          .code-tag {
+            font-size: clamp(1rem, 5.2vw, 1.4rem);
+          }
+
+          .code-sub {
+            font-size: 0.75rem;
+          }
+
           .red-underline-bar {
             max-width: 130px;
             width: 50%;
@@ -594,8 +714,6 @@ export default function Hero({ onOpenContact }) {
           .hero-orange-circle {
             width: 54px;
             height: 54px;
-            top: 1rem;
-            right: 1rem;
           }
 
           .hero-ref-bottom-bar {

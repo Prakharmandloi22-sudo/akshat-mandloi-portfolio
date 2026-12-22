@@ -23,7 +23,7 @@ export default function CoreSkills() {
     { name: 'FIGMA', accent: '#A259FF' },
     { name: 'FRAMER', accent: '#0099FF' },
     { name: 'FIGJAM', accent: '#FF7262' },
-    { name: 'SPLINE', accent: '#C7E85B' },
+    { name: 'SKETCH', accent: '#FDB300' },
     { name: 'AI DESIGN TOOLS', accent: '#EF4423' },
     { name: 'FIGMA MAKE', accent: '#F24E1E' },
     { name: 'WORDPRESS', accent: '#38BDF8' },
@@ -60,7 +60,7 @@ export default function CoreSkills() {
               <span className="skills-active-focus">
                 FOCUS: <strong>{activeItem.group}</strong>
               </span>
-              <span className="skills-meta-tag">(04) — TOOLKIT</span>
+              <span className="skills-meta-tag">(03) — TOOLKIT</span>
             </div>
           </div>
 

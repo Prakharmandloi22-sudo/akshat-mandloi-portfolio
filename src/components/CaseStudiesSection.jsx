@@ -9,11 +9,26 @@ import '../styles/global.css';
 export default function CaseStudiesSection() {
   const [selectedProject, setSelectedProject] = useState(null);
 
-  // 5 featured case study projects matching the exact color themes from the user's reference
+  // 5 featured case study projects ordered 01 -> 05 starting with SHEQU
   const caseStudies = [
     {
       num: '01',
       caseLabel: '01 / CASE',
+      year: '(2024)',
+      id: 'sheque',
+      title: 'SHEQU LUXURY JEWELRY',
+      subtitle: 'High-Conversion Editorial E-Commerce & Interactive 3D',
+      themeBg: '#EAE6DF', // Editorial Beige / Sand
+      textColor: '#111113',
+      badgeBg: 'rgba(17, 17, 19, 0.08)',
+      tagline: 'A minimalist, typography-led digital flagship celebrating bespoke handcrafted jewelry with subsecond filtering and fluid cart discovery.',
+      metric: '96% TASK SUCCESS',
+      tags: ['E-COMMERCE', 'EDITORIAL UX', 'LUXURY BRANDING', 'RESPONSIVE WEB'],
+      project: portfolioData.projects.find(p => p.id === 'sheque') || portfolioData.projects[0]
+    },
+    {
+      num: '02',
+      caseLabel: '02 / CASE',
       year: '(2026)',
       id: 'ai-diabetes-pod',
       title: 'AI-POWERED DIABETES POD',
@@ -27,8 +42,8 @@ export default function CaseStudiesSection() {
       project: portfolioData.projects.find(p => p.id === 'ai-diabetes-pod') || portfolioData.projects[0]
     },
     {
-      num: '02',
-      caseLabel: '02 / CASE',
+      num: '03',
+      caseLabel: '03 / CASE',
       year: '(2026)',
       id: 'easy-waste',
       title: 'EASY WASTE MANAGEMENT',
@@ -42,8 +57,8 @@ export default function CaseStudiesSection() {
       project: portfolioData.projects.find(p => p.id === 'easy-waste') || portfolioData.projects[1]
     },
     {
-      num: '03',
-      caseLabel: '03 / CASE',
+      num: '04',
+      caseLabel: '04 / CASE',
       year: '(2025)',
       id: 'seedroute',
       title: 'SEEDROUTE B2B SAAS',
@@ -57,8 +72,8 @@ export default function CaseStudiesSection() {
       project: portfolioData.projects.find(p => p.id === 'seedroute') || portfolioData.projects[2]
     },
     {
-      num: '04',
-      caseLabel: '04 / CASE',
+      num: '05',
+      caseLabel: '05 / CASE',
       year: '(2025)',
       id: 'swart-plastering',
       title: 'SWART PLASTERING',
@@ -70,21 +85,6 @@ export default function CaseStudiesSection() {
       metric: '100+ YRS HERITAGE',
       tags: ['SERVICE WEBSITE', 'HERITAGE TRADE', 'QUOTE FUNNEL', 'TYPOGRAPHIC HIERARCHY'],
       project: portfolioData.projects.find(p => p.id === 'swart-plastering') || portfolioData.projects[3]
-    },
-    {
-      num: '05',
-      caseLabel: '05 / CASE',
-      year: '(2024)',
-      id: 'sheque',
-      title: 'SHEQU LUXURY JEWELRY',
-      subtitle: 'High-Conversion Editorial E-Commerce & Interactive 3D',
-      themeBg: '#EAE6DF', // Editorial Beige / Sand
-      textColor: '#111113',
-      badgeBg: 'rgba(17, 17, 19, 0.08)',
-      tagline: 'A minimalist, typography-led digital flagship celebrating bespoke handcrafted jewelry with subsecond filtering and fluid cart discovery.',
-      metric: '96% TASK SUCCESS',
-      tags: ['E-COMMERCE', 'EDITORIAL UX', 'LUXURY BRANDING', 'RESPONSIVE WEB'],
-      project: portfolioData.projects.find(p => p.id === 'sheque') || portfolioData.projects[0]
     }
   ];
 
@@ -101,7 +101,7 @@ export default function CaseStudiesSection() {
       <div className="container">
         {/* Section Header */}
         <div className="cs-top-bar font-mono">
-          <span className="cs-meta">02 / CASE STUDIES</span>
+          <span className="cs-meta">01 / CASE STUDIES</span>
           <span className="cs-stack-hint">SCROLL TO STACK CARDS ↕</span>
         </div>
 
@@ -174,7 +174,7 @@ export default function CaseStudiesSection() {
                     <h3 className="stack-card-title font-heading">
                       {item.title}
                     </h3>
-                    <p className="stack-card-subtitle font-serif">
+                    <p className="stack-card-subtitle font-body">
                       {item.subtitle}
                     </p>
                   </div>
@@ -481,8 +481,8 @@ export default function CaseStudiesSection() {
 
           .stack-card-subtitle {
             font-size: clamp(1rem, 1.4vw, 1.25rem);
-            font-style: italic;
-            font-weight: 400;
+            font-style: normal;
+            font-weight: 500;
             opacity: 0.9;
           }
 
@@ -750,7 +750,8 @@ export default function CaseStudiesSection() {
 
           .stack-card-subtitle {
             font-size: 0.8rem;
-            font-style: italic;
+            font-style: normal;
+            font-weight: 500;
             opacity: 0.9;
             line-height: 1.25;
           }

@@ -22,23 +22,22 @@ export default function Navbar({ onOpenContact }) {
         return;
       }
 
-      // Map DOM sections to navbar link IDs in actual visual hierarchy
+      // Map top-level section IDs to navbar link IDs
       const sectionToNav = [
         { elId: 'contact', navId: 'contact' },
         { elId: 'skills', navId: 'skills' },
-        { elId: 'core-skills', navId: 'skills' },
         { elId: 'experience', navId: 'experience' },
         { elId: 'work', navId: 'work' },
-        { elId: 'case-studies', navId: 'work' },
-        { elId: 'about', navId: 'about' },
         { elId: 'hero', navId: 'hero' }
       ];
 
-      // Dynamically sort candidates by actual offsetTop in the DOM (descending)
+      // Dynamically sort candidates by document Y position (descending)
       const activeCandidates = sectionToNav
         .map(item => {
           const el = document.getElementById(item.elId);
-          return el ? { top: el.offsetTop, navId: item.navId } : null;
+          return el
+            ? { top: el.getBoundingClientRect().top + window.scrollY, navId: item.navId }
+            : null;
         })
         .filter(Boolean)
         .sort((a, b) => b.top - a.top);
@@ -59,7 +58,7 @@ export default function Navbar({ onOpenContact }) {
   }, []);
 
   const navLinks = [
-    { label: 'ABOUT', href: '#about', id: 'about' },
+    { label: 'ABOUT', href: '#hero', id: 'hero' },
     { label: 'WORK', href: '#work', id: 'work' },
     { label: 'EXPERIENCE', href: '#experience', id: 'experience' },
     { label: 'SKILLS', href: '#skills', id: 'skills' },
@@ -69,6 +68,12 @@ export default function Navbar({ onOpenContact }) {
   const handleNavClick = (e, href) => {
     e.preventDefault();
     setMobileMenuOpen(false);
+
+    if (href === '#hero') {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      setActiveSection('hero');
+      return;
+    }
 
     if (href === '#contact') {
       if (onOpenContact) {
@@ -101,7 +106,8 @@ export default function Navbar({ onOpenContact }) {
   };
 
   return (
-    <header className={`navbar-wrapper ${scrolled ? 'navbar-scrolled' : ''}`}>
+    <>
+      <header className={`navbar-wrapper ${scrolled ? 'navbar-scrolled' : ''}`}>
       <div className="container navbar-container">
         {/* Brand Logo */}
         <a href="#hero" onClick={(e) => handleNavClick(e, '#hero')} className="brand-logo">
@@ -154,8 +160,9 @@ export default function Navbar({ onOpenContact }) {
           </button>
         </div>
       </div>
+      </header>
 
-      {/* Mobile Drawer Navigation */}
+      {/* Mobile Drawer Navigation (rendered outside header so backdrop-filter doesn't trap fixed positioning) */}
       {mobileMenuOpen && (
         <div className="mobile-menu-overlay" onClick={() => setMobileMenuOpen(false)}>
           <div className="mobile-menu-content" onClick={(e) => e.stopPropagation()}>
@@ -314,9 +321,12 @@ export default function Navbar({ onOpenContact }) {
         .mobile-menu-overlay {
           position: fixed;
           inset: 0;
-          background: rgba(0, 0, 0, 0.5);
-          backdrop-filter: blur(4px);
-          z-index: 1100;
+          width: 100%;
+          height: 100dvh;
+          background: rgba(17, 17, 19, 0.55);
+          backdrop-filter: blur(6px);
+          -webkit-backdrop-filter: blur(6px);
+          z-index: 2000;
           display: flex;
           justify-content: flex-end;
           animation: fadeIn 0.25s ease-out;
@@ -326,11 +336,13 @@ export default function Navbar({ onOpenContact }) {
           width: 85%;
           max-width: 360px;
           height: 100%;
-          background: var(--bg-light);
+          min-height: 100dvh;
+          background: #F6F5F2;
           padding: 1.5rem;
           display: flex;
           flex-direction: column;
-          box-shadow: -10px 0 30px rgba(0, 0, 0, 0.15);
+          overflow-y: auto;
+          box-shadow: -10px 0 30px rgba(0, 0, 0, 0.18);
           animation: slideLeft 0.3s cubic-bezier(0.16, 1, 0.3, 1);
         }
 
@@ -395,6 +407,6 @@ export default function Navbar({ onOpenContact }) {
           }
         }
       `}</style>
-    </header>
+    </>
   );
 }
