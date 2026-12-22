@@ -249,7 +249,7 @@ export default function CaseStudiesSection() {
 
       <style>{`
         .case-studies-section {
-          padding: 6.5rem 0 10rem;
+          padding: 5.5rem 0 3rem;
           background-color: var(--bg-light);
           border-top: 1px solid var(--border-light);
           position: relative;
@@ -386,7 +386,7 @@ export default function CaseStudiesSection() {
         @media (min-width: 821px) {
           .stacking-cards-container {
             position: relative;
-            padding-bottom: 4rem;
+            padding-bottom: 0;
           }
 
           .stacking-card-item {
@@ -408,7 +408,7 @@ export default function CaseStudiesSection() {
           }
 
           .stacking-card-item:last-child {
-            margin-bottom: 2rem;
+            margin-bottom: 0;
           }
 
           .stack-card-header {
@@ -607,7 +607,7 @@ export default function CaseStudiesSection() {
            ========================================================================= */
         @media (max-width: 820px) {
           .case-studies-section {
-            padding: 4rem 0 6rem;
+            padding: 3.5rem 0 2.5rem;
           }
 
           .desktop-only {
@@ -658,7 +658,7 @@ export default function CaseStudiesSection() {
           .stacking-cards-container {
             position: relative;
             display: block;
-            padding-bottom: 3.5rem;
+            padding-bottom: 0;
           }
 
           .stacking-card-item {
@@ -680,7 +680,7 @@ export default function CaseStudiesSection() {
           }
 
           .stacking-card-item:last-child {
-            margin-bottom: 2.5rem !important;
+            margin-bottom: 0 !important;
           }
 
           .stack-card-header {

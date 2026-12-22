@@ -131,7 +131,7 @@ export default function ProfessionalExperience() {
 
       <style>{`
         .prof-exp-section {
-          padding: 6.5rem 0;
+          padding: 4rem 0 4.5rem;
           background-color: var(--bg-light);
           border-top: 1px solid var(--border-light);
         }
@@ -143,7 +143,7 @@ export default function ProfessionalExperience() {
           font-size: 0.75rem;
           font-weight: 700;
           letter-spacing: 0.12em;
-          margin-bottom: 3.5rem;
+          margin-bottom: 2.25rem;
         }
 
         .section-meta-header .section-num {
@@ -460,7 +460,7 @@ export default function ProfessionalExperience() {
 
         @media (max-width: 640px) {
           .prof-exp-section {
-            padding: 4rem 0;
+            padding: 3rem 0 3.5rem;
           }
 
           .section-meta-header {
